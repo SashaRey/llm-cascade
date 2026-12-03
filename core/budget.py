@@ -15,14 +15,14 @@ class Transaction:
 
 
 class BudgetManager:
-    def __init__(self, mounthly_limit_rub: float = 250.0):
-        self.mounthly_limit = mounthly_limit_rub
-        self.current_balance = mounthly_limit_rub
+    def __init__(self, monthly_limit_rub: float = 250.0):
+        self.monthly_limit = monthly_limit_rub
+        self.current_balance = monthly_limit_rub
         self.transactions: list[Transaction] = []
 
         self.prices: Dict[str, float] = {
-            "deepseek-v4.1-flash": 0.5,
-            "qwen-max": 15.0,
+            "deepseek-flash": 0.5,
+            "qwen4-max": 15.0,
             "mock-model": 0,
         }
 

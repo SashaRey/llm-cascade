@@ -16,10 +16,10 @@ class AgentConfig(BaseModel):
 
     # Настройки моделей
     worker_model_name: str = Field(
-        default="deepseek-v3", description="Основная рабочая модель"
+        default="deepseek-flash", description="Основная рабочая модель"
     )
     arbitrator_model_name: str = Field(
-        default="qwen-max", description="Модель-арбитр для сложных задач"
+        default="qwen4-max", description="Модель-арбитр для сложных задач"
     )
 
     # Пороги принятия решений
