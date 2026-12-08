@@ -1,43 +1,50 @@
+import sys
 from agents.arbitrator import ArbitratorAgent, ArbitrationDecision
 from agents.router import SmartRouter
 from agents.worker import WorkerAgent
 from core.budget import BudgetManager
+from core.contracts import WorkerResponse, EvaluationResult
 
+MAX_ATTEMPTS = 2
+budget = BudgetManager()
 router = SmartRouter()
-worker = WorkerAgent()
+worker = WorkerAgent(budget_manager=budget)
 arbitrator = ArbitratorAgent()
 
 
 def run_cascade(query: str):
-    # 1. Роутинг (бесплатно, RegEx)
+    _ = router.route(query)
+    response: WorkerResponse = None
+    verdict: EvaluationResult = None
+    feedback = ""
+    request_id = f"req_{abs(hash(query)) % 10000}"
 
-    target_model = router.route(query)
+    for attempt in range(MAX_ATTEMPTS):
+        response = worker.generate(
+            query + feedback, request_id=request_id, attempt=attempt
+        )
+        if not response.success:
+            return {"error": response.error}
 
-    # 2. Генерация (платно, если не mock)
-    response = worker.generate(query)
+        verdict = arbitrator.evaluate(
+            response, query, request_id=request_id, evaluated_attempt=attempt
+        )
+        if verdict.decision.value != "refine":
+            break  # Сравнение по value для совместимости
+        print(f"🔄 REFINE: {verdict.feedback}")
+        feedback = f"\n[УЧТИ: {verdict.feedback}]"
 
-    # 3. Проверка качества (платно/бесплатно)
+    if verdict and verdict.decision.value == "escalate":
+        return {"content": "🔴 ESCALATED to Qwen-Max", "model": "qwen4-max"}
 
-    verdict = arbitrator.evaluate(response, query)
-
-    # 4. Логика цикла (БЕСПЛАТНО, чистый Python)
-    if verdict.decision == ArbitrationDecision.REFINE:
-        # Повторяем шаг 2, но уже бесплатно (mock) или с лимитом попыток
-        return run_cascade_with_feedback(query, verdict.reasoning)
-
-    elif verdict.decision == "ESCALATE":
-        # Только здесь тратим дорогой Qwen-Max
-        return qwen_max.generate(query)
-
-    return response
-
-
-def run_cascade_with_feedback(query: str, feedback: str):
-    """Заглушка для доработки ответа"""
-    print(f"🔄 REFINE: {feedback}")
-    return worker.generate(query + f"\n[УЧТИ: {feedback}]")
+    return {
+        "content": response.content,
+        "model": response.model,
+        "cost_rub": str(budget.get_total_spent()),
+    }
 
 
-qwen_max_stub = lambda q: {
-    "content": "🔴 ESCALATED to Qwen-Max",
-    "model": "qwen-max"}
+if __name__ == "__main__":
+    user_query = sys.argv[1] if len(sys.argv) > 1 else "Привет"
+    print(run_cascade(user_query))
+    print(budget.get_stats())
