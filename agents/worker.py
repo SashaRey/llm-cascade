@@ -2,57 +2,56 @@ import time
 import random
 from core.config import config
 from core.budget import BudgetManager
+from core.contracts import WorkerResponse, TokenUsage, UsageSource
+
 
 class WorkerAgent:
-    """
-    Имитация дешевой модели (DeepSeek-V4).
-    Работает быстро, но может давать менее точные ответы на сложные темы.
-    """
-    
     def __init__(self, budget_manager: BudgetManager):
         self.model_name = config.worker_model_name
         self.budget = budget_manager
-        
-        # Шаблоны ответов для эмуляции (в реальности здесь был бы API call)
-        self.responses = [
-            "Это базовый ответ от рабочей модели. Для более глубокого анализа рекомендую обратиться к арбитру.",
-            "Я обработал ваш запрос. Вот краткая информация по теме...",
-            "Готово! Задача выполнена в рамках стандартного тарифа."
-        ]
+        self.responses = ["Базовый ответ...", "Задача выполнена.", "Нужен рефайн."]
 
-    def generate(self, query: str) -> dict:
-        """
-        Генерирует ответ и списывает средства.
-        Возвращает словарь с результатом и метаданными.
-        """
-        # 1. Эмуляция задержки (0.2 - 0.5 сек)
-        latency = round(random.uniform(0.2, 0.5), 2)
-        time.sleep(latency)
-        
-        # 2. Эмуляция токенов (простой запрос ~50 input / ~80 output)
+    def generate(self, query: str, request_id: str, attempt: int) -> WorkerResponse:
+        latency_ms = int(random.uniform(200, 500))
+        time.sleep(latency_ms / 1000.0)
+
         prompt_tokens = len(query.split()) + 10
         completion_tokens = random.randint(60, 100)
-        
-        # 3. Списание средств через BudgetManager
-        transaction = self.budget.deduct(
-            model_name=self.model_name,
+        cached_input = int(prompt_tokens * 0.3)  # Эмуляция кэша
+
+        usage = TokenUsage(
             prompt_tokens=prompt_tokens,
-            completion_tokens=completion_tokens
+            completion_tokens=completion_tokens,
+            total_tokens=prompt_tokens + completion_tokens,
+            cached_input_tokens=cached_input,
+            uncached_input_tokens=prompt_tokens - cached_input,
+            usage_source=UsageSource.ESTIMATED,
         )
-        
+
+        op_id = "WORKER_INITIAL" if attempt == 0 else "WORKER_REFINE"
+        transaction = self.budget.record_operation(
+            request_id, op_id, attempt, self.model_name, usage
+        )
+
         if not transaction:
-            return {
-                "success": False,
-                "error": "Бюджет исчерпан",
-                "model": self.model_name
-            }
-            
-        # 4. Формирование ответа
-        return {
-            "success": True,
-            "model": self.model_name,
-            "content": random.choice(self.responses),
-            "latency_sec": latency,
-            "cost_rub": transaction.cost_rub,
-            "tokens": {"prompt": prompt_tokens, "completion": completion_tokens}
-        }
+            return WorkerResponse(
+                request_id,
+                attempt,
+                "",
+                self.model_name,
+                usage,
+                latency_ms,
+                "error",
+                False,
+                "Budget fail",
+            )
+
+        return WorkerResponse(
+            request_id=request_id,
+            attempt=attempt,
+            content=random.choice(self.responses),
+            model=self.model_name,
+            usage=usage,
+            latency_ms=latency_ms,
+            finish_reason="stop",
+        )
