@@ -34,9 +34,7 @@ class Transaction:
 
 
 class BudgetManager:
-    def __init__(
-        self, monthly_limit_rub: float = 250.0, fx_rate_usd_rub: float = 83.3782
-    ):
+    def __init__(self, monthly_limit_rub: float = 250.0, fx_rate_usd_rub: float = 92.0):
         self.monthly_limit = Decimal(str(monthly_limit_rub))
         self.current_balance = self.monthly_limit
         self.fx_rate = Decimal(str(fx_rate_usd_rub))
@@ -66,6 +64,37 @@ class BudgetManager:
                 output_price_per_1m=Decimal("4.50"),
                 source_url="https://www.alibabacloud.com/help/en/model-studio/model-pricing",
                 retrieved_at="2026-12-08",
+            ),
+            # Рыночные тарифы OpenRouter (декабрь 2026), курс 92 ₽/$
+            "deepseek/deepseek-chat": PriceProfile(
+                provider="OpenRouter",
+                model_id="deepseek/deepseek-chat",
+                region="Global",
+                currency="USD",
+                input_price_per_1m=Decimal("0.0458"),
+                output_price_per_1m=Decimal("0.27"),
+                source_url="https://openrouter.ai/deepseek/deepseek-chat",
+                retrieved_at="2026-12-15",
+            ),
+            "qwen/qwen-plus": PriceProfile(
+                provider="OpenRouter",
+                model_id="qwen/qwen-plus",
+                region="Global",
+                currency="USD",
+                input_price_per_1m=Decimal("0.40"),
+                output_price_per_1m=Decimal("1.20"),
+                source_url="https://openrouter.ai/qwen/qwen-plus",
+                retrieved_at="2026-12-15",
+            ),
+            "qwen/qwen-2.5-coder-32b-instruct": PriceProfile(
+                provider="OpenRouter",
+                model_id="qwen/qwen-2.5-coder-32b-instruct",
+                region="Global",
+                currency="USD",
+                input_price_per_1m=Decimal("0.08"),
+                output_price_per_1m=Decimal("0.08"),
+                source_url="https://openrouter.ai/qwen/qwen-2.5-coder-32b-instruct",
+                retrieved_at="2026-12-15",
             ),
             "mock-model": PriceProfile(
                 provider="Mock",
