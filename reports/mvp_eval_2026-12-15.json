@@ -1,0 +1,1128 @@
+{
+  "report_date": "2026-12-15",
+  "generated_at": "2026-12-15",
+  "dataset": "eval\\dataset.jsonl",
+  "queries_total": 24,
+  "models": {
+    "classifier": "qwen/qwen-2.5-coder-32b-instruct",
+    "worker": "deepseek/deepseek-chat",
+    "arbiter": "qwen/qwen-plus"
+  },
+  "pricing": {
+    "source": "OpenRouter market rates",
+    "source_url": "https://openrouter.ai",
+    "retrieved_at": "2026-12-15",
+    "fx_rate_usd_rub": 92.0,
+    "usd_per_1m_tokens": {
+      "deepseek/deepseek-chat": {
+        "input": 0.0458,
+        "output": 0.27
+      },
+      "qwen/qwen-plus": {
+        "input": 0.4,
+        "output": 1.2
+      },
+      "qwen/qwen-2.5-coder-32b-instruct": {
+        "input": 0.08,
+        "output": 0.08
+      }
+    }
+  },
+  "latency_ms": {
+    "classifier": {
+      "count": 24,
+      "p50_ms": 653,
+      "p95_ms": 2250,
+      "mean_ms": 826.5
+    },
+    "worker": {
+      "count": 24,
+      "p50_ms": 2646,
+      "p95_ms": 24917,
+      "mean_ms": 6022.9
+    },
+    "arbiter": {
+      "count": 24,
+      "p50_ms": 1057,
+      "p95_ms": 6928,
+      "mean_ms": 2195.8
+    }
+  },
+  "quality": {
+    "scorer": "eval/matching.py (эталонные expected_points)",
+    "worker_mean": 0.6167,
+    "arbiter_mean": 0.7375,
+    "cascade_mean": 0.6958,
+    "by_category": {
+      "code": {
+        "worker_mean": 0.4,
+        "arbiter_mean": 0.4375
+      },
+      "reasoning": {
+        "worker_mean": 0.575,
+        "arbiter_mean": 0.9
+      },
+      "simple": {
+        "worker_mean": 0.875,
+        "arbiter_mean": 0.875
+      }
+    },
+    "caveats": {
+      "python_tests_queries": [
+        "c01",
+        "c03",
+        "c05"
+      ],
+      "double_zero_queries": [
+        "s03",
+        "c01",
+        "c03",
+        "c05",
+        "c08"
+      ],
+      "note": "python_tests не исполняется эталонным матчингом → структурный ноль; двойные нули включают ложные нули матчинга (эхо-защита, границы слова). Измеренное качество — нижняя оценка."
+    }
+  },
+  "routing": {
+    "accuracy": 0.7917,
+    "fallback_count": 0
+  },
+  "cost_rub": {
+    "classifier_total": 0.023007,
+    "worker_total": 0.065566,
+    "arbiter_total": 0.423715,
+    "cascade_total": 0.409014,
+    "direct_arbiter_total": 0.423715,
+    "cascade_per_query": 0.017042,
+    "direct_arbiter_per_query": 0.017655,
+    "savings_vs_direct_arbiter_pct": 3.47,
+    "breakdown_by_routed_tier": {
+      "simple_routed": {
+        "queries": 13,
+        "cascade_rub": 0.025153,
+        "direct_arbiter_rub": 0.05141,
+        "savings_pct": 51.07
+      },
+      "complex_routed": {
+        "queries": 11,
+        "cascade_rub": 0.383861,
+        "direct_arbiter_rub": 0.372306,
+        "savings_pct": -3.1
+      }
+    }
+  },
+  "errors": {
+    "worker": 0,
+    "arbiter": 0
+  },
+  "results": [
+    {
+      "id": "s01",
+      "category": "simple",
+      "query": "Сколько будет 17 * 23? Ответь только числом.",
+      "router_expected": "worker",
+      "router_actual": "simple",
+      "router_source": "llm",
+      "routing_correct": true,
+      "classifier_latency_ms": 914,
+      "classifier_usage": {
+        "prompt_tokens": 115,
+        "completion_tokens": 2,
+        "total_tokens": 117,
+        "usage_source": "provider"
+      },
+      "worker": {
+        "latency_ms": 991,
+        "score": 1.0,
+        "usage": {
+          "prompt_tokens": 20,
+          "completion_tokens": 2,
+          "total_tokens": 22,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "391"
+      },
+      "arbiter": {
+        "latency_ms": 806,
+        "score": 1.0,
+        "usage": {
+          "prompt_tokens": 27,
+          "completion_tokens": 3,
+          "total_tokens": 30,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "391"
+      },
+      "routed_score": 1.0,
+      "routed_model": "deepseek/deepseek-chat"
+    },
+    {
+      "id": "s02",
+      "category": "simple",
+      "query": "Сколько будет 144 / 12? Ответь только числом в формате «Ответ: X», без повторения условия.",
+      "router_expected": "worker",
+      "router_actual": "simple",
+      "router_source": "llm",
+      "routing_correct": true,
+      "classifier_latency_ms": 508,
+      "classifier_usage": {
+        "prompt_tokens": 130,
+        "completion_tokens": 2,
+        "total_tokens": 132,
+        "usage_source": "provider"
+      },
+      "worker": {
+        "latency_ms": 947,
+        "score": 1.0,
+        "usage": {
+          "prompt_tokens": 32,
+          "completion_tokens": 5,
+          "total_tokens": 37,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "Ответ: 12"
+      },
+      "arbiter": {
+        "latency_ms": 978,
+        "score": 1.0,
+        "usage": {
+          "prompt_tokens": 42,
+          "completion_tokens": 6,
+          "total_tokens": 48,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "Ответ: 12"
+      },
+      "routed_score": 1.0,
+      "routed_model": "deepseek/deepseek-chat"
+    },
+    {
+      "id": "s03",
+      "category": "simple",
+      "query": "Переведи на английский: «Обучение модели заняло три часа».",
+      "router_expected": "worker",
+      "router_actual": "simple",
+      "router_source": "llm",
+      "routing_correct": true,
+      "classifier_latency_ms": 686,
+      "classifier_usage": {
+        "prompt_tokens": 115,
+        "completion_tokens": 2,
+        "total_tokens": 117,
+        "usage_source": "provider"
+      },
+      "worker": {
+        "latency_ms": 2705,
+        "score": 0,
+        "usage": {
+          "prompt_tokens": 20,
+          "completion_tokens": 8,
+          "total_tokens": 28,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "\"The model training took three hours.\""
+      },
+      "arbiter": {
+        "latency_ms": 893,
+        "score": 0,
+        "usage": {
+          "prompt_tokens": 27,
+          "completion_tokens": 6,
+          "total_tokens": 33,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "Model training took three hours."
+      },
+      "routed_score": 0,
+      "routed_model": "deepseek/deepseek-chat"
+    },
+    {
+      "id": "s04",
+      "category": "simple",
+      "query": "Назови столицу Австралии. Только название города.",
+      "router_expected": "worker",
+      "router_actual": "simple",
+      "router_source": "llm",
+      "routing_correct": true,
+      "classifier_latency_ms": 653,
+      "classifier_usage": {
+        "prompt_tokens": 112,
+        "completion_tokens": 2,
+        "total_tokens": 114,
+        "usage_source": "provider"
+      },
+      "worker": {
+        "latency_ms": 1007,
+        "score": 1.0,
+        "usage": {
+          "prompt_tokens": 19,
+          "completion_tokens": 6,
+          "total_tokens": 25,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "Канберра."
+      },
+      "arbiter": {
+        "latency_ms": 871,
+        "score": 1.0,
+        "usage": {
+          "prompt_tokens": 24,
+          "completion_tokens": 4,
+          "total_tokens": 28,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "Канберра"
+      },
+      "routed_score": 1.0,
+      "routed_model": "deepseek/deepseek-chat"
+    },
+    {
+      "id": "s05",
+      "category": "simple",
+      "query": "Сколько будет 144 / 12? Только число.",
+      "router_expected": "worker",
+      "router_actual": "simple",
+      "router_source": "llm",
+      "routing_correct": true,
+      "classifier_latency_ms": 3270,
+      "classifier_usage": {
+        "prompt_tokens": 112,
+        "completion_tokens": 2,
+        "total_tokens": 114,
+        "usage_source": "provider"
+      },
+      "worker": {
+        "latency_ms": 1696,
+        "score": 1.0,
+        "usage": {
+          "prompt_tokens": 17,
+          "completion_tokens": 2,
+          "total_tokens": 19,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "12"
+      },
+      "arbiter": {
+        "latency_ms": 897,
+        "score": 1.0,
+        "usage": {
+          "prompt_tokens": 24,
+          "completion_tokens": 2,
+          "total_tokens": 26,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "12"
+      },
+      "routed_score": 1.0,
+      "routed_model": "deepseek/deepseek-chat"
+    },
+    {
+      "id": "s06",
+      "category": "simple",
+      "query": "Сколько дней в високосном году? Только число.",
+      "router_expected": "worker",
+      "router_actual": "simple",
+      "router_source": "llm",
+      "routing_correct": true,
+      "classifier_latency_ms": 660,
+      "classifier_usage": {
+        "prompt_tokens": 111,
+        "completion_tokens": 2,
+        "total_tokens": 113,
+        "usage_source": "provider"
+      },
+      "worker": {
+        "latency_ms": 4400,
+        "score": 1.0,
+        "usage": {
+          "prompt_tokens": 19,
+          "completion_tokens": 2,
+          "total_tokens": 21,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "366"
+      },
+      "arbiter": {
+        "latency_ms": 891,
+        "score": 1.0,
+        "usage": {
+          "prompt_tokens": 23,
+          "completion_tokens": 3,
+          "total_tokens": 26,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "366"
+      },
+      "routed_score": 1.0,
+      "routed_model": "deepseek/deepseek-chat"
+    },
+    {
+      "id": "s07",
+      "category": "simple",
+      "query": "Какой химический символ у золота? Только символ.",
+      "router_expected": "worker",
+      "router_actual": "simple",
+      "router_source": "llm",
+      "routing_correct": true,
+      "classifier_latency_ms": 570,
+      "classifier_usage": {
+        "prompt_tokens": 111,
+        "completion_tokens": 2,
+        "total_tokens": 113,
+        "usage_source": "provider"
+      },
+      "worker": {
+        "latency_ms": 1138,
+        "score": 1.0,
+        "usage": {
+          "prompt_tokens": 19,
+          "completion_tokens": 4,
+          "total_tokens": 23,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "**Au**"
+      },
+      "arbiter": {
+        "latency_ms": 1034,
+        "score": 1.0,
+        "usage": {
+          "prompt_tokens": 23,
+          "completion_tokens": 1,
+          "total_tokens": 24,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "Au"
+      },
+      "routed_score": 1.0,
+      "routed_model": "deepseek/deepseek-chat"
+    },
+    {
+      "id": "s08",
+      "category": "simple",
+      "query": "Столица Франции? Одно слово.",
+      "router_expected": "worker",
+      "router_actual": "simple",
+      "router_source": "llm",
+      "routing_correct": true,
+      "classifier_latency_ms": 521,
+      "classifier_usage": {
+        "prompt_tokens": 109,
+        "completion_tokens": 2,
+        "total_tokens": 111,
+        "usage_source": "provider"
+      },
+      "worker": {
+        "latency_ms": 1079,
+        "score": 1.0,
+        "usage": {
+          "prompt_tokens": 15,
+          "completion_tokens": 4,
+          "total_tokens": 19,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "Париж"
+      },
+      "arbiter": {
+        "latency_ms": 840,
+        "score": 1.0,
+        "usage": {
+          "prompt_tokens": 21,
+          "completion_tokens": 3,
+          "total_tokens": 24,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "Париж"
+      },
+      "routed_score": 1.0,
+      "routed_model": "deepseek/deepseek-chat"
+    },
+    {
+      "id": "c01",
+      "category": "code",
+      "query": "Напиши функцию is_palindrome(s) на Python: игнорируй регистр и не-буквенные символы. Только код.",
+      "router_expected": "arbitrator",
+      "router_actual": "complex",
+      "router_source": "llm",
+      "routing_correct": true,
+      "classifier_latency_ms": 538,
+      "classifier_usage": {
+        "prompt_tokens": 130,
+        "completion_tokens": 2,
+        "total_tokens": 132,
+        "usage_source": "provider"
+      },
+      "worker": {
+        "latency_ms": 1488,
+        "score": 0,
+        "usage": {
+          "prompt_tokens": 39,
+          "completion_tokens": 42,
+          "total_tokens": 81,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "```python\nimport re\n\ndef is_palindrome(s):\n    cleaned = re.sub(r'[^a-zA-Z]', '', s).lower()\n    return cleaned == cleaned[::-1]\n```"
+      },
+      "arbiter": {
+        "latency_ms": 1057,
+        "score": 0,
+        "usage": {
+          "prompt_tokens": 42,
+          "completion_tokens": 35,
+          "total_tokens": 77,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "```python\ndef is_palindrome(s):\n    cleaned = ''.join(c.lower() for c in s if c.isalpha())\n    return cleaned == cleaned[::-1]\n```"
+      },
+      "routed_score": 0,
+      "routed_model": "qwen/qwen-plus"
+    },
+    {
+      "id": "c02",
+      "category": "code",
+      "query": "Что выведет print([x*x for x in range(4) if x % 2])? Объясни в одном предложении.",
+      "router_expected": "arbitrator",
+      "router_actual": "complex",
+      "router_source": "llm",
+      "routing_correct": true,
+      "classifier_latency_ms": 734,
+      "classifier_usage": {
+        "prompt_tokens": 129,
+        "completion_tokens": 2,
+        "total_tokens": 131,
+        "usage_source": "provider"
+      },
+      "worker": {
+        "latency_ms": 2559,
+        "score": 0.7,
+        "usage": {
+          "prompt_tokens": 35,
+          "completion_tokens": 97,
+          "total_tokens": 132,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "Этот код выведет `[1, 9]`, так как он создает список квадратов чисел от 0 до 3 (0, 1, 2, 3), но включает только те элементы, которые не делятся на 2 без остатка (условие `if x % 2` эквивалентно `if x % 2 != 0`), то есть 1 и 3 в квадрате."
+      },
+      "arbiter": {
+        "latency_ms": 1802,
+        "score": 1.0,
+        "usage": {
+          "prompt_tokens": 41,
+          "completion_tokens": 93,
+          "total_tokens": 134,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "Этот код выведет `[1, 9]`, потому что генератор списка перебирает `x` от 0 до 3, включает только нечётные значения (`x % 2` истинно при `x = 1` и `x = 3`), и для них вычисляет квадраты: `1² = 1`, `3² = 9`."
+      },
+      "routed_score": 1.0,
+      "routed_model": "qwen/qwen-plus"
+    },
+    {
+      "id": "c03",
+      "category": "code",
+      "query": "Исправь ошибку: def avg(xs): return sum(xs)/len(xs) — падает на пустом списке. Только исправленный код.",
+      "router_expected": "arbitrator",
+      "router_actual": "complex",
+      "router_source": "llm",
+      "routing_correct": true,
+      "classifier_latency_ms": 761,
+      "classifier_usage": {
+        "prompt_tokens": 132,
+        "completion_tokens": 2,
+        "total_tokens": 134,
+        "usage_source": "provider"
+      },
+      "worker": {
+        "latency_ms": 2646,
+        "score": 0,
+        "usage": {
+          "prompt_tokens": 41,
+          "completion_tokens": 42,
+          "total_tokens": 83,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "Вот исправленный код с обработкой пустого списка:\n\n```python\ndef avg(xs): \n    return sum(xs)/len(xs) if xs else 0\n```"
+      },
+      "arbiter": {
+        "latency_ms": 1134,
+        "score": 0,
+        "usage": {
+          "prompt_tokens": 44,
+          "completion_tokens": 21,
+          "total_tokens": 65,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "```python\ndef avg(xs): return sum(xs)/len(xs) if xs else 0\n```"
+      },
+      "routed_score": 0,
+      "routed_model": "qwen/qwen-plus"
+    },
+    {
+      "id": "c04",
+      "category": "code",
+      "query": "Напиши SQL-запрос: топ-3 клиента по сумме заказов из таблиц clients(id,name) и orders(client_id,amount).",
+      "router_expected": "arbitrator",
+      "router_actual": "complex",
+      "router_source": "llm",
+      "routing_correct": true,
+      "classifier_latency_ms": 661,
+      "classifier_usage": {
+        "prompt_tokens": 130,
+        "completion_tokens": 2,
+        "total_tokens": 132,
+        "usage_source": "provider"
+      },
+      "worker": {
+        "latency_ms": 24917,
+        "score": 0.5,
+        "usage": {
+          "prompt_tokens": 37,
+          "completion_tokens": 269,
+          "total_tokens": 306,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "Для того чтобы получить топ-3 клиентов по сумме заказов, можно использовать следующий SQL-запрос:\n\n```sql\nSELECT c.id, c.name, SUM(o.amount) AS total_amount\nFROM clients c\nJOIN orders o ON c.id = o.client_id\nGROUP BY c.id, c.name\nORDER BY total_amount DESC\nLIMIT 3;\n```\n\n### Пояснение:\n1. **JOIN**: Мы соединяем таблицы `clients` и `orders` по полю `client_id`, чтобы связать клиентов с их заказами.\n2. **GROUP BY**: Группируем результаты по `id` и `name` клиента, чтобы агрегировать суммы заказов для каждого клиента.\n3. **SUM(o.amount)**: Вычисляем общую сумму заказов для каждого клиента.\n4. **ORDER BY total_amount DESC**: Сортируем результаты по убыванию общей суммы заказов.\n5. **LIMIT 3**: Ограничиваем результат тремя записями, чтобы получить топ-3 клиентов.\n\nЭтот запрос вернет идентификаторы, имена и общую сумму заказов для трех клиентов, которые сделали наибольшие заказы."
+      },
+      "arbiter": {
+        "latency_ms": 3688,
+        "score": 0.5,
+        "usage": {
+          "prompt_tokens": 42,
+          "completion_tokens": 321,
+          "total_tokens": 363,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "Вот SQL-запрос для получения топ-3 клиентов по сумме заказов:\n\n```sql\nSELECT \n    c.id,\n    c.name,\n    SUM(o.amount) AS total_amount\nFROM clients c\nINNER JOIN orders o ON c.id = o.client_id\nGROUP BY c.id, c.name\nORDER BY total_amount DESC\nLIMIT 3;\n```\n\n**Пояснение:**\n- `INNER JOIN` связывает клиентов с их заказами по `client_id`.\n- `GROUP BY c.id, c.name` группирует заказы по каждому клиенту (включаем `c.id` в `GROUP BY`, даже если `name` уникален — это хорошая практика и требуется в строгом режиме SQL).\n- `SUM(o.amount)` вычисляет общую сумму заказов для каждого клиента.\n- `ORDER BY total_amount DESC` сортирует по убыванию суммы.\n- `LIMIT 3` ограничивает результат тремя строками.\n\n⚠️ Примечание: Если у клиента нет ни одного заказа, он не попадёт в результат (из-за `INNER JOIN`). Если нужно включить и таких клиентов (с суммой `0`), замените `INNER JOIN` на `LEFT JOIN` и используйте `COALESCE(SUM(o.amount), 0)`.\n\nНужна версия с `LEFT JOIN` или с учётом возможных `NULL` — дайте знать!"
+      },
+      "routed_score": 0.5,
+      "routed_model": "qwen/qwen-plus"
+    },
+    {
+      "id": "c05",
+      "category": "code",
+      "query": "Напиши функцию max_of_two(a, b), возвращающую большее число. Только код.",
+      "router_expected": "arbitrator",
+      "router_actual": "complex",
+      "router_source": "llm",
+      "routing_correct": true,
+      "classifier_latency_ms": 511,
+      "classifier_usage": {
+        "prompt_tokens": 120,
+        "completion_tokens": 2,
+        "total_tokens": 122,
+        "usage_source": "provider"
+      },
+      "worker": {
+        "latency_ms": 2003,
+        "score": 0,
+        "usage": {
+          "prompt_tokens": 25,
+          "completion_tokens": 23,
+          "total_tokens": 48,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "```python\ndef max_of_two(a, b):\n    return a if a > b else b\n```"
+      },
+      "arbiter": {
+        "latency_ms": 1019,
+        "score": 0,
+        "usage": {
+          "prompt_tokens": 32,
+          "completion_tokens": 22,
+          "total_tokens": 54,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "```python\ndef max_of_two(a, b):\n    return a if a > b else b\n```"
+      },
+      "routed_score": 0,
+      "routed_model": "qwen/qwen-plus"
+    },
+    {
+      "id": "c06",
+      "category": "code",
+      "query": "Что выведет print(len([1, 2, 3, 4]))? Только число.",
+      "router_expected": "arbitrator",
+      "router_actual": "simple",
+      "router_source": "llm",
+      "routing_correct": false,
+      "classifier_latency_ms": 587,
+      "classifier_usage": {
+        "prompt_tokens": 119,
+        "completion_tokens": 2,
+        "total_tokens": 121,
+        "usage_source": "provider"
+      },
+      "worker": {
+        "latency_ms": 1308,
+        "score": 1.0,
+        "usage": {
+          "prompt_tokens": 27,
+          "completion_tokens": 2,
+          "total_tokens": 29,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "4"
+      },
+      "arbiter": {
+        "latency_ms": 879,
+        "score": 1.0,
+        "usage": {
+          "prompt_tokens": 31,
+          "completion_tokens": 1,
+          "total_tokens": 32,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "4"
+      },
+      "routed_score": 1.0,
+      "routed_model": "deepseek/deepseek-chat"
+    },
+    {
+      "id": "c07",
+      "category": "code",
+      "query": "Напиши цикл for, выводящий числа от 1 до 5. Только код.",
+      "router_expected": "arbitrator",
+      "router_actual": "simple",
+      "router_source": "llm",
+      "routing_correct": false,
+      "classifier_latency_ms": 813,
+      "classifier_usage": {
+        "prompt_tokens": 120,
+        "completion_tokens": 2,
+        "total_tokens": 122,
+        "usage_source": "provider"
+      },
+      "worker": {
+        "latency_ms": 2307,
+        "score": 1.0,
+        "usage": {
+          "prompt_tokens": 25,
+          "completion_tokens": 19,
+          "total_tokens": 44,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "```python\nfor i in range(1, 6):\n    print(i)\n```"
+      },
+      "arbiter": {
+        "latency_ms": 1071,
+        "score": 1.0,
+        "usage": {
+          "prompt_tokens": 32,
+          "completion_tokens": 18,
+          "total_tokens": 50,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "```python\nfor i in range(1, 6):\n    print(i)\n```"
+      },
+      "routed_score": 1.0,
+      "routed_model": "deepseek/deepseek-chat"
+    },
+    {
+      "id": "c08",
+      "category": "code",
+      "query": "SQL: выбрать все столбцы из таблицы users. Только запрос.",
+      "router_expected": "arbitrator",
+      "router_actual": "simple",
+      "router_source": "llm",
+      "routing_correct": false,
+      "classifier_latency_ms": 638,
+      "classifier_usage": {
+        "prompt_tokens": 111,
+        "completion_tokens": 2,
+        "total_tokens": 113,
+        "usage_source": "provider"
+      },
+      "worker": {
+        "latency_ms": 6415,
+        "score": 0,
+        "usage": {
+          "prompt_tokens": 21,
+          "completion_tokens": 10,
+          "total_tokens": 31,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "```sql\nSELECT * FROM users;\n```"
+      },
+      "arbiter": {
+        "latency_ms": 864,
+        "score": 0,
+        "usage": {
+          "prompt_tokens": 23,
+          "completion_tokens": 5,
+          "total_tokens": 28,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "SELECT * FROM users;"
+      },
+      "routed_score": 0,
+      "routed_model": "deepseek/deepseek-chat"
+    },
+    {
+      "id": "r01",
+      "category": "reasoning",
+      "query": "Товар стоил 800 ₽, подорожал на 25%, затем подешевел на 20%. Итоговая цена? Покажи шаги и последнюю строку в формате «Итог: X ₽».",
+      "router_expected": "arbitrator",
+      "router_actual": "complex",
+      "router_source": "llm",
+      "routing_correct": true,
+      "classifier_latency_ms": 625,
+      "classifier_usage": {
+        "prompt_tokens": 158,
+        "completion_tokens": 2,
+        "total_tokens": 160,
+        "usage_source": "provider"
+      },
+      "worker": {
+        "latency_ms": 2709,
+        "score": 0.4,
+        "usage": {
+          "prompt_tokens": 59,
+          "completion_tokens": 95,
+          "total_tokens": 154,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "**Решение:**\n\n1. **Начальная цена:**  \n   \\( 800 \\) ₽\n\n2. **Подорожание на 25%:**  \n   \\( 800 \\times 1,25 = 1000 \\) ₽\n\n3. **Подешевение на 20%:**  \n   \\( 1000 \\times 0,80 = 800 \\) ₽\n\n**Итог:** \\( 800 \\) ₽"
+      },
+      "arbiter": {
+        "latency_ms": 2426,
+        "score": 1.0,
+        "usage": {
+          "prompt_tokens": 70,
+          "completion_tokens": 200,
+          "total_tokens": 270,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "Шаг 1. Начальная цена: 800 ₽.\n\nШаг 2. Подорожание на 25%:  \n25% от 800 = \\( 0.25 \\times 800 = 200 \\) ₽  \nНовая цена после подорожания: \\( 800 + 200 = 1000 \\) ₽\n\nШаг 3. Уменьшение на 20% от новой цены (1000 ₽):  \n20% от 1000 = \\( 0.20 \\times 1000 = 200 \\) ₽  \nЦена после удешевления: \\( 1000 - 200 = 800 \\) ₽\n\nИтог: 800 ₽"
+      },
+      "routed_score": 1.0,
+      "routed_model": "qwen/qwen-plus"
+    },
+    {
+      "id": "r02",
+      "category": "reasoning",
+      "query": "Все розы — цветы. Некоторые цветы быстро вянут. Следует ли, что некоторые розы быстро вянут? Ответь да/нет и объясни.",
+      "router_expected": "arbitrator",
+      "router_actual": "complex",
+      "router_source": "llm",
+      "routing_correct": true,
+      "classifier_latency_ms": 2250,
+      "classifier_usage": {
+        "prompt_tokens": 143,
+        "completion_tokens": 2,
+        "total_tokens": 145,
+        "usage_source": "provider"
+      },
+      "worker": {
+        "latency_ms": 14600,
+        "score": 0.6,
+        "usage": {
+          "prompt_tokens": 42,
+          "completion_tokens": 119,
+          "total_tokens": 161,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "**Ответ:** Нет.\n\n**Объяснение:**  \nИз утверждений \"Все розы — цветы\" и \"Некоторые цветы быстро вянут\" нельзя однозначно сделать вывод, что некоторые розы быстро вянут. Первое утверждение говорит о том, что розы являются подмножеством цветов, а второе — что только часть цветов быстро вянут. Эти цветы могут быть любыми, не обязательно розами. Поэтому нельзя утверждать, что некоторые розы обязательно быстро вянут."
+      },
+      "arbiter": {
+        "latency_ms": 4627,
+        "score": 0.6,
+        "usage": {
+          "prompt_tokens": 55,
+          "completion_tokens": 395,
+          "total_tokens": 450,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "**Нет.**\n\n**Объяснение:**  \nИз посылок:\n\n1. *Все розы — цветы.*  \n   → Это означает, что множество роз является подмножеством множества цветов: \\( R \\subseteq F \\).\n\n2. *Некоторые цветы быстро вянут.*  \n   → То есть существует хотя бы один цветок (возможно, не роза), который быстро вянет: \\( \\exists x \\in F : V(x) \\), где \\( V(x) \\) — «x быстро вянет».\n\nОднако из этого **не следует**, что *хотя бы одна роза* быстро вянет. Те цветы, которые быстро вянут, могут быть, например, тюльпанами, хризантемами или одуванчиками — но не розами. Розы могут быть устойчивыми и долго не вянуть.\n\nЭто логическая ошибка — **недопустимый переход от «некоторые элементы надмножества обладают свойством» к «некоторые элементы подмножества тоже обладают этим свойством»**. Такой вывод не следует логически (отсутствует необходимая связь между подмножеством и выборкой из надмножества).\n\n🔹 Пример-контраргумент:  \n— Все кошки — млекопитающие.  \n— Некоторые млекопитающие умеют летать (летучие мыши).  \n→ Не следует, что некоторые кошки умеют летать.  \n\nАналогично — не следует, что некоторые розы быстро вянут.\n\n**Ответ: нет.**"
+      },
+      "routed_score": 0.6,
+      "routed_model": "qwen/qwen-plus"
+    },
+    {
+      "id": "r03",
+      "category": "reasoning",
+      "query": "Сервер обрабатывает 120 запросов/с, p95 = 400 мс. При росте нагрузки до 200 запросов/с очередь растёт. Что произойдёт с p95 и почему? 2-3 предложения.",
+      "router_expected": "arbitrator",
+      "router_actual": "complex",
+      "router_source": "llm",
+      "routing_correct": true,
+      "classifier_latency_ms": 545,
+      "classifier_usage": {
+        "prompt_tokens": 160,
+        "completion_tokens": 2,
+        "total_tokens": 162,
+        "usage_source": "provider"
+      },
+      "worker": {
+        "latency_ms": 8436,
+        "score": 1.0,
+        "usage": {
+          "prompt_tokens": 60,
+          "completion_tokens": 129,
+          "total_tokens": 189,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "При росте нагрузки до 200 запросов/с (превышении пропускной способности сервера) очередь запросов начнёт увеличиваться, что приведёт к росту времени отклика. В результате **p95 увеличится**, так как 95-й перцентиль будет отражать задержки, вызванные ожиданием в очереди. \n\nЭто происходит из-за перегрузки системы: сервер не успевает обрабатывать запросы в реальном времени, и новые запросы вынуждены дольше ждать своей очереди."
+      },
+      "arbiter": {
+        "latency_ms": 2522,
+        "score": 1.0,
+        "usage": {
+          "prompt_tokens": 72,
+          "completion_tokens": 160,
+          "total_tokens": 232,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "При росте нагрузки до 200 запросов/с (превышение пропускной способности сервера) очередь будет накапливаться, что приведёт к увеличению времени ожидания в очереди для части запросов. В результате p95 — время, за которое обслуживается 95% запросов — существенно вырастет (например, до нескольких секунд), так как в «хвост» попадут не только медленные обработки, но и запросы, долго ждавшие своей очереди. Это типичное поведение перегруженной системы с ограниченным числом обработчиков и отсутствием масштабирования."
+      },
+      "routed_score": 1.0,
+      "routed_model": "qwen/qwen-plus"
+    },
+    {
+      "id": "r04",
+      "category": "reasoning",
+      "query": "Лимит 250 ₽/мес. Модель A стоит 0.02 ₽/запрос, B — 0.30 ₽. Как распределить 500 запросов, чтобы уложиться в бюджет и максимизировать число запросов к B? Покажи расчёт.",
+      "router_expected": "arbitrator",
+      "router_actual": "complex",
+      "router_source": "llm",
+      "routing_correct": true,
+      "classifier_latency_ms": 602,
+      "classifier_usage": {
+        "prompt_tokens": 173,
+        "completion_tokens": 2,
+        "total_tokens": 175,
+        "usage_source": "provider"
+      },
+      "worker": {
+        "latency_ms": 15529,
+        "score": 0.6,
+        "usage": {
+          "prompt_tokens": 73,
+          "completion_tokens": 841,
+          "total_tokens": 914,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "Дано:\n- Лимит: 250 ₽/мес.\n- Модель A: 0.02 ₽/запрос\n- Модель B: 0.30 ₽/запрос\n- Общее количество запросов: 500\n\n**Цель:**  \nРаспределить 500 запросов между моделями A и B так, чтобы:\n1. Уложиться в бюджет 250 ₽.\n2. Максимизировать количество запросов к модели B (так как она дороже и, вероятно, более качественная).\n\n**Обозначим:**\n- \\( x \\) — количество запросов к модели B.\n- \\( y \\) — количество запросов к модели A.\n\n**Ограничения:**\n1. Общее количество запросов:  \n   \\( x + y = 500 \\).\n2. Бюджет:  \n   \\( 0.30x + 0.02y \\leq 250 \\).\n\n**Подставим \\( y = 500 - x \\) в бюджетное ограничение:**\n\\[\n0.30x + 0.02(500 - x) \\leq 250\n\\]\n\\[\n0.30x + 10 - 0.02x \\leq 250\n\\]\n\\[\n0.28x + 10 \\leq 250\n\\]\n\\[\n0.28x \\leq 240\n\\]\n\\[\nx \\leq \\frac{240}{0.28} \\approx 857.14\n\\]\n\nНо у нас всего 500 запросов, поэтому ограничение \\( x \\leq 500 \\) более строгое.  \nТаким образом, максимальное количество запросов к модели B — **500**.\n\n**Проверим бюджет при \\( x = 500 \\), \\( y = 0 \\):**\n\\[\n0.30 \\times 500 + 0.02 \\times 0 = 150 \\text{ ₽} \\leq 250 \\text{ ₽}\n\\]\n\n**Вывод:**  \nМожно отправить **все 500 запросов к модели B** и уложиться в бюджет (150 ₽ < 250 ₽).  \nПри этом останется запас бюджета:  \n\\[\n250 - 150 = 100 \\text{ ₽}\n\\]  \nЭти деньги можно использовать для дополнительных запросов, если нужно.  \n\n**Оптимальное распределение:**  \n- **Модель B:** 500 запросов (150 ₽).  \n- **Модель A:** 0 запросов (0 ₽).  \n- **Остаток бюджета:** 100 ₽.  \n\nЕсли нужно использовать весь бюджет, можно заменить часть запросов к B на более дешёвые запросы к A. Например:  \n- Заменим 1 запрос к B (0.30 ₽) на 1 запрос к A (0.02 ₽). Экономия: \\( 0.30 - 0.02 = 0.28 \\) ₽.  \n- Чтобы потратить 100 ₽, нужно заменить:  \n  \\[\n  \\frac{100}{0.28} \\approx 357 \\text{ запросов}\n  \\]  \n- Тогда:  \n  - **Модель B:** \\( 500 - 357 = 143 \\) запроса (\\( 143 \\times 0.30 = 42.9 \\) ₽).  \n  - **Модель A:** 357 запросов (\\( 357 \\times 0.02 = 7.14 \\) ₽).  \n  - **Общие затраты:** \\( 42.9 + 7.14 = 50.04 \\) ₽ (но это меньше 250 ₽, так как замена слишком эффективна).  \n\nЛучше просто оставить **500 запросов к B** и не усложнять."
+      },
+      "arbiter": {
+        "latency_ms": 9471,
+        "score": 1.0,
+        "usage": {
+          "prompt_tokens": 85,
+          "completion_tokens": 1024,
+          "total_tokens": 1109,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "У нас есть:\n\n- **Бюджет**: 250 ₽ в месяц  \n- **Цена запроса к модели A**: 0.02 ₽  \n- **Цена запроса к модели B**: 0.30 ₽  \n- **Общее число запросов**: 500 (нужно распределить между A и B)  \n- **Цель**: уложиться в бюджет **и максимизировать число запросов к модели B**.\n\n---\n\n### Обозначим:\nПусть  \n- \\( x \\) — число запросов к модели **B**,  \n- тогда \\( 500 - x \\) — число запросов к модели **A**.\n\n### Стоимость:\n\\[\n\\text{Стоимость} = 0.30x + 0.02(500 - x)\n\\]\n\nУсловие: стоимость ≤ 250 ₽  \n\\[\n0.30x + 0.02(500 - x) \\leq 250\n\\]\n\nРаскроем скобки:\n\\[\n0.30x + 10 - 0.02x \\leq 250\n\\]\n\\[\n(0.30 - 0.02)x + 10 \\leq 250\n\\]\n\\[\n0.28x + 10 \\leq 250\n\\]\n\nВычтем 10:\n\\[\n0.28x \\leq 240\n\\]\n\nРазделим:\n\\[\nx \\leq \\frac{240}{0.28}\n\\]\n\nВычислим:\n\\[\n\\frac{240}{0.28} = \\frac{24000}{28} = \\frac{6000}{7} \\approx 857.14\n\\]\n\nНо! У нас **всего только 500 запросов**, а \\( x \\leq 857.14 \\) — это ограничение по бюджету, но не по количеству запросов. Значит, **бюджет позволяет сделать больше 500 запросов**, даже если все — к B. Но у нас фиксировано **ровно 500 запросов**, и мы хотим **максимизировать число B-запросов**, не превысив бюджет.\n\nЗначит, нужно найти **максимальное целое \\( x \\)** такое, что:\n- \\( 0 \\le x \\le 500 \\),\n- и стоимость \\( \\le 250 \\).\n\nНо как видно из расчёта выше, даже при \\( x = 500 \\) (все запросы — к B) стоимость будет:\n\n\\[\n0.30 \\cdot 500 = 150\\ \\text{₽}\n\\]\n\nА если добавить ещё A-запросы — они дешевле, так что общая стоимость **ещё меньше**, но нам нужно **максимизировать B**, значит, логично взять **как можно больше B**, т.е. сначала попробовать \\( x = 500 \\), проверить бюджет.\n\n✅ При \\( x = 500 \\):  \nСтоимость = \\( 0.30 \\cdot 500 = 150 \\) ₽ ≤ 250 ₽ → **вписываемся**.\n\nМожно ли больше? Нет, потому что всего 500 запросов.\n\nНо вопрос: *«Как распределить 500 запросов, чтобы уложиться в бюджет и максимизировать число запросов к B?»*\n\nЕсли все 500 — к B, то стоимость = 150 ₽ < 250 ₽ — в пределах лимита.\n\nЗначит, **оптимальное распределение — 500 запросов к B, 0 к A**, и остаток бюджета: \\( 250 - 150 = 100 \\) ₽.\n\nНо подождите — возможно, я неверно понял условие?\n\nПеречитаем:  \n> Лимит 250 ₽/мес. Модель A стоит 0.02 ₽/запрос, B — 0.30 ₽. Как распределить **500 запросов**, чтобы уложиться в бюджет и максимизировать число"
+      },
+      "routed_score": 1.0,
+      "routed_model": "qwen/qwen-plus"
+    },
+    {
+      "id": "r05",
+      "category": "reasoning",
+      "query": "Если все птицы летают, а пингвин — птица, летает ли пингвин? Ответь по логике условия, не по фактам.",
+      "router_expected": "arbitrator",
+      "router_actual": "complex",
+      "router_source": "llm",
+      "routing_correct": true,
+      "classifier_latency_ms": 663,
+      "classifier_usage": {
+        "prompt_tokens": 136,
+        "completion_tokens": 2,
+        "total_tokens": 138,
+        "usage_source": "provider"
+      },
+      "worker": {
+        "latency_ms": 3076,
+        "score": 0.4,
+        "usage": {
+          "prompt_tokens": 42,
+          "completion_tokens": 79,
+          "total_tokens": 121,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "По логике данного условия:  \n\n1. Все птицы летают.  \n2. Пингвин — птица.  \n\n**Вывод:** Пингвин летает.  \n\nХотя в реальности пингвины не умеют летать, формально, исходя из заданных предпосылок, ответ должен быть утвердительным."
+      },
+      "arbiter": {
+        "latency_ms": 3742,
+        "score": 1.0,
+        "usage": {
+          "prompt_tokens": 48,
+          "completion_tokens": 297,
+          "total_tokens": 345,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "По логике условия: **да, пингвин летает**.\n\nОбъяснение:  \nУсловие говорит: *«Если все птицы летают, а пингвин — птица»*. Это — чисто логическая посылка вида:\n\n- Все A суть B.  \n- x есть A.  \n- Следовательно, x есть B.\n\nФормально:  \n1. ∀x (Птица(x) → Летает(x)) — «все птицы летают»;  \n2. Птица(Пингвин) — «пингвин — птица»;  \n3. Следовательно, по правилу модус поненс: Летает(Пингвин).\n\nЭто логическое следствие **независимо от реального мира**: даже если в действительности пингвины не летают, в рамках данного условного утверждения — *если* все птицы летают и *если* пингвин — птица, то он **должен** летать, иначе возникает противоречие с предпосылкой «все птицы летают».\n\nИтак, ответ по логике условия: **да, пингвин летает**."
+      },
+      "routed_score": 1.0,
+      "routed_model": "qwen/qwen-plus"
+    },
+    {
+      "id": "r06",
+      "category": "reasoning",
+      "query": "У Джона 3 яблока. Он отдал 1 Мэри и купил ещё 2. Сколько у Джона? Покажи шаги.",
+      "router_expected": "arbitrator",
+      "router_actual": "simple",
+      "router_source": "llm",
+      "routing_correct": false,
+      "classifier_latency_ms": 744,
+      "classifier_usage": {
+        "prompt_tokens": 135,
+        "completion_tokens": 2,
+        "total_tokens": 137,
+        "usage_source": "provider"
+      },
+      "worker": {
+        "latency_ms": 27341,
+        "score": 0.6,
+        "usage": {
+          "prompt_tokens": 40,
+          "completion_tokens": 145,
+          "total_tokens": 185,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "Давайте пошагово решим задачу:\n\n1. **Изначальное количество яблок у Джона:**\n   \\[\n   3 \\text{ яблока}\n   \\]\n\n2. **Джон отдал 1 яблоко Мэри:**\n   \\[\n   3 - 1 = 2 \\text{ яблока}\n   \\]\n\n3. **Джон купил ещё 2 яблока:**\n   \\[\n   2 + 2 = 4 \\text{ яблока}\n   \\]\n\n**Итоговое количество яблок у Джона:**\n\\[\n\\boxed{4}\n\\]"
+      },
+      "arbiter": {
+        "latency_ms": 1765,
+        "score": 0.6,
+        "usage": {
+          "prompt_tokens": 47,
+          "completion_tokens": 116,
+          "total_tokens": 163,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "Давайте решим пошагово:\n\n1. У Джона изначально **3 яблока**.  \n2. Он **отдал 1 яблоко Мэри**:  \n   \\( 3 - 1 = 2 \\) яблока осталось.  \n3. Затем он **купил ещё 2 яблока**:  \n   \\( 2 + 2 = 4 \\) яблока.\n\n**Ответ:** У Джона теперь **4 яблока**. 🍎🍎🍎🍎"
+      },
+      "routed_score": 0.6,
+      "routed_model": "deepseek/deepseek-chat"
+    },
+    {
+      "id": "r07",
+      "category": "reasoning",
+      "query": "Подбрасываем монету 3 раза. Какова вероятность 3 орлов? Дробь или десятичная.",
+      "router_expected": "arbitrator",
+      "router_actual": "simple",
+      "router_source": "llm",
+      "routing_correct": false,
+      "classifier_latency_ms": 647,
+      "classifier_usage": {
+        "prompt_tokens": 130,
+        "completion_tokens": 2,
+        "total_tokens": 132,
+        "usage_source": "provider"
+      },
+      "worker": {
+        "latency_ms": 9382,
+        "score": 0,
+        "usage": {
+          "prompt_tokens": 30,
+          "completion_tokens": 291,
+          "total_tokens": 321,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "Чтобы найти вероятность выпадения трёх орлов при трёх подбрасываниях монеты, выполним следующие шаги:\n\n1. **Определим общее количество возможных исходов:**\n   \n   Каждое подбрасывание монеты имеет 2 возможных исхода: орёл (О) или решка (Р). При трёх подбрасываниях общее количество комбинаций равно:\n   \\[\n   2 \\times 2 \\times 2 = 8\n   \\]\n   \n2. **Определим количество благоприятных исходов:**\n   \n   Нас интересует только один исход — все три раза выпал орёл (ООО). Таким образом, количество благоприятных исходов равно 1.\n\n3. **Вычислим вероятность:**\n   \n   Вероятность \\( P \\) находится как отношение количества благоприятных исходов к общему количеству исходов:\n   \\[\n   P = \\frac{\\text{Количество благоприятных исходов}}{\\text{Общее количество исходов}} = \\frac{1}{8}\n   \\]\n   \n4. **Представим ответ в десятичной форме:**\n   \n   \\[\n   \\frac{1}{8} = 0{,}125\n   \\]\n\n**Итоговый ответ:**\n\\[\n\\boxed{0{,}125}\n\\]"
+      },
+      "arbiter": {
+        "latency_ms": 2495,
+        "score": 1.0,
+        "usage": {
+          "prompt_tokens": 42,
+          "completion_tokens": 169,
+          "total_tokens": 211,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "При подбрасывании честной монеты вероятность выпадения орла (О) в одном броске равна \\( \\frac{1}{2} \\).\n\nТак как броски независимы, вероятность получить орла три раза подряд:\n\n\\[\nP(\\text{ООО}) = \\frac{1}{2} \\times \\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{8}\n\\]\n\nВ десятичном виде:  \n\\[\n\\frac{1}{8} = 0.125\n\\]\n\n**Ответ:** \\( \\frac{1}{8} \\) или \\( 0.125 \\)"
+      },
+      "routed_score": 0,
+      "routed_model": "deepseek/deepseek-chat"
+    },
+    {
+      "id": "r08",
+      "category": "reasoning",
+      "query": "В комнате 3 выключателя и 3 лампочки в другой комнате. Как за 1 заход определить какой выключатель к какой лампочке?",
+      "router_expected": "arbitrator",
+      "router_actual": "complex",
+      "router_source": "llm",
+      "routing_correct": true,
+      "classifier_latency_ms": 734,
+      "classifier_usage": {
+        "prompt_tokens": 137,
+        "completion_tokens": 2,
+        "total_tokens": 139,
+        "usage_source": "provider"
+      },
+      "worker": {
+        "latency_ms": 5870,
+        "score": 1.0,
+        "usage": {
+          "prompt_tokens": 42,
+          "completion_tokens": 268,
+          "total_tokens": 310,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "Чтобы определить, какой из трёх выключателей в одной комнате соответствует каждой из трёх лампочек в другой комнате за один заход, можно воспользоваться следующим методом:  \n\n### **Решение:**  \n1. **Включите первый выключатель** и оставьте его включённым **на 5–10 минут** (чтобы лампочка успела нагреться).  \n2. **Выключите его** и **включите второй выключатель**.  \n3. **Идите в комнату с лампочками**.  \n\nТеперь можно определить соответствие:  \n- **Горящая лампочка** подключена ко **второму выключателю** (так как он включён).  \n- **Тёплая, но выключенная лампочка** подключена к **первому выключателю** (она нагрелась, но сейчас не горит).  \n- **Холодная и выключенная лампочка** подключена к **третьему выключателю** (он не был задействован).  \n\nТаким образом, за **один заход** можно точно определить, какой выключатель к какой лампочке относится."
+      },
+      "arbiter": {
+        "latency_ms": 6928,
+        "score": 1.0,
+        "usage": {
+          "prompt_tokens": 49,
+          "completion_tokens": 611,
+          "total_tokens": 660,
+          "usage_source": "provider"
+        },
+        "error": null,
+        "content": "Это классическая логическая задача. Вот как решить её **за один заход** в комнату с лампочками:\n\n### Условие:\n- В одной комнате — **3 выключателя**, все в положении «выкл».\n- В другой комнате — **3 лампочки**, изначально **все выключены и холодные**.\n- Нужно определить, **какой выключатель управляет какой лампочкой**, но зайти в комнату с лампочками можно **только один раз**, и после этого нужно точно сказать соответствие.\n\n---\n\n### Решение (пошагово):\n\n1. **Обозначим выключатели:** A, B, C.\n\n2. **Включаем выключатель A** и **оставляем его включённым на ~5 минут** (достаточно, чтобы лампочка успела нагреться).\n\n3. **Через 5 минут выключаем A**, и **сразу включаем B**.\n\n4. **Выключатель C оставляем выключенным всё время**.\n\nТеперь состояния:\n- Выключатель A: был включён → потом выключен → лампочка **горячая, но выключена**.\n- Выключатель B: сейчас включён → лампочка **горит**.\n- Выключатель C: всегда выключен → лампочка **холодная и выключена**.\n\n5. **Идём в комнату с лампочками — только один раз.**\n\nТам увидим три состояния:\n- Одна лампочка **горит** → она подключена к **выключателю B**.\n- Одна лампочка **выключена, но тёплая (или горячая)** → она подключена к **выключателю A**.\n- Одна лампочка **выключена и холодная** → она подключена к **выключателю C**.\n\n✅ Так мы однозначно определяем соответствие за **один заход**.\n\n---\n\n### Важно:\n- Ключевой момент — использование **температуры** как дополнительного параметра (помимо «включено/выключено»).\n- Это работает только с **лампами накаливания**, которые заметно нагреваются. С современными LED-лампами метод может не сработать (они почти не греются), но в классической задаче подразумеваются лампы накаливания.\n\n---\n\nЕсли хочешь — могу оформить это как краткую инструкцию или объяснить для ребёнка 😊"
+      },
+      "routed_score": 1.0,
+      "routed_model": "qwen/qwen-plus"
+    }
+  ]
+}
